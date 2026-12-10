@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/utilities-files-banner-dark.png">
+  <img alt="utilities-files" src="art/utilities-files-banner-light.png">
+</picture>
+
 # Files Utility
 > A PHP utility class that helps with common file tasks
 
