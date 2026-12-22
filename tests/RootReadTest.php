@@ -34,7 +34,12 @@ final class RootReadTest extends BaseTestSuite
      */
     public static function reads(): array
     {
-        return [['content'], ['namespace'], ['lines'], ['files']];
+        return [
+            ['content'],
+            ['namespace'],
+            ['lines'],
+            ['files'],
+        ];
     }
 
     #[DataProvider('reads')]

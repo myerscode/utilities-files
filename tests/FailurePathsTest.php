@@ -39,7 +39,12 @@ final class FailurePathsTest extends BaseTestSuite
      */
     public static function streamWrappers(): array
     {
-        return [['phar://Rupert.phar/Gerald.php'], ['php://memory'], ['data://text/plain,Arthur'], ['http://example.com/Rupert']];
+        return [
+            ['phar://Rupert.phar/Gerald.php'],
+            ['php://memory'],
+            ['data://text/plain,Arthur'],
+            ['http://example.com/Rupert'],
+        ];
     }
 
     #[RequiresOperatingSystem('^(Linux|Dar)')]
@@ -51,7 +56,7 @@ final class FailurePathsTest extends BaseTestSuite
         chmod($file, 0444);
 
         try {
-            $this->quietly(fn () => (new Utility($file))->appendContent('Arthur'));
+            $this->quietly(fn (): \Myerscode\Utilities\Files\Utility => (new Utility($file))->appendContent('Arthur'));
             $this->fail('Expected a RuntimeException');
         } catch (RuntimeException) {
             $this->assertSame('Gerald', file_get_contents($file));
@@ -67,7 +72,7 @@ final class FailurePathsTest extends BaseTestSuite
         chmod($file, 0000);
 
         $this->expectException(RuntimeException::class);
-        $this->quietly(fn () => (new Utility($file))->content());
+        $this->quietly(fn (): string => (new Utility($file))->content());
     }
 
     public function testFileSchemeAndWindowsDrivePathsAreAccepted(): void
@@ -136,7 +141,7 @@ final class FailurePathsTest extends BaseTestSuite
         chmod($this->directory, 0555);
 
         try {
-            $this->quietly(fn () => (new Utility($file))->setContent('Arthur'));
+            $this->quietly(fn (): \Myerscode\Utilities\Files\Utility => (new Utility($file))->setContent('Arthur'));
             $this->fail('Expected a RuntimeException');
         } catch (RuntimeException) {
             $this->assertSame('Gerald', file_get_contents($file));

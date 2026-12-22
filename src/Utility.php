@@ -24,22 +24,18 @@ class Utility
 
     private readonly string $path;
 
-    private readonly ?string $root;
-
     /**
      * @param string|null $root Optional base directory; reads (content, files, lines, namespace) and mutating
      *                          operations (delete, write, append, touch, makeDirectory) are refused for paths that resolve outside it.
      *
      * @throws InvalidArgumentException if the path uses a stream wrapper scheme other than file
      */
-    public function __construct(string $path, ?string $root = null)
+    public function __construct(string $path, private readonly ?string $root = null)
     {
         // a scheme of 2+ chars is a stream wrapper (phar://, php://, data:, http://); 1 char is a Windows drive
         if (preg_match('#^([a-z][a-z0-9+.\-]+):#i', $path, $m) && strtolower($m[1]) !== 'file') {
             throw new InvalidArgumentException(sprintf('Stream wrapper "%s" paths are not allowed.', $m[1]));
         }
-
-        $this->root = $root;
         $this->path = $this->cleanPath($path);
         $this->filesystem = new Filesystem();
     }
