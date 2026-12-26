@@ -18,9 +18,7 @@ abstract class BaseTestSuite extends TestCase
 
     public function makeTempDirectory(?string $directory = null): string
     {
-        if (is_null($directory)) {
-            $directory = $this->tempDirectoryName();
-        }
+        $directory ??= $this->tempDirectoryName();
 
         mkdir($directory);
 
@@ -29,9 +27,7 @@ abstract class BaseTestSuite extends TestCase
 
     public function makeTempFile(?string $file = null): string
     {
-        if (is_null($file)) {
-            $file = $this->tempFileName();
-        }
+        $file ??= $this->tempFileName();
 
         touch($file);
 
